@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GrowWell Community</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .phone-frame {
+      width: 360px;
+      height: 740px;
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      background: #fff;
+      color: #333;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .app-header {
+      background: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+    }
+
+    .app-header .back-btn {
+      font-size: 20px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .app-header .logo {
+      width: 24px;
+      height: auto;
+      margin: 0 5px;
+    }
+
+    .app-header h1 {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin: 0;
+    }
+
+    .app-header .icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .app-header .icons span {
+      font-size: 20px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .chat-container {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      position: relative;
+      word-wrap: break-word;
+      background: #f1f1f1;
+      color: #333;
+      align-self: flex-start;
+      margin-right: auto;
+    }
+
+    .message.sent {
+      background: #e3f2fd;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+
+    .message-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ddd;
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .message-name {
+      font-weight: bold;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .message-time {
+      font-size: 12px;
+      color: #888;
+      margin-top: 5px;
+    }
+
+    .community-info {
+      background: white;
+      padding: 15px 20px;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .community-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #29abe2, #5fd3b3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .community-details {
+      flex: 1;
+    }
+
+    .community-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .community-members {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .community-desc {
+      font-size: 14px;
+      color: #333;
+      margin-top: 8px;
+    }
+
+    .join-button {
+      width: 90%;
+      margin: 15px auto;
+      padding: 12px;
+      background: #29abe2;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .home-indicator {
+      height: 5px;
+      width: 120px;
+      background: #ccc;
+      border-radius: 10px;
+      margin: 10px auto 20px;
+    }
+    .back-btn {
+      font-size: 22px;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.3s ease; /* efek animasi halus */
+      margin-right: 10px;
+    }
+
+    .back-btn:hover {
+      color: #00a3d7;            /* berubah warna */
+      transform: translateX(-5px); /* sedikit bergeser ke kiri */
+      text-shadow: 0 0 5px rgba(0,163,215,0.4); /* efek cahaya lembut */
+    }
+    .join-button {
+  background: linear-gradient(135deg, #29abe2, #5fd3b3);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.join-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.join-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- App Header -->
+     <!-- Header -->
+     <div class="status-bar">
+        <span>9:41</span>
+        <span>📶 🔋</span>
+      </div>
+
+    <div class="app-header">
+       <span class="back-btn" onclick="window.location.href='dashboard1.html'">←</span>
+      <img src="image/LogoSmartGrowth.png" alt="Logo" class="logo" />
+      <h1>GrowWell Community</h1>
+      <div class="icons">
+        <span>🔇</span>
+        <span>📤</span>
+      </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+      <!-- Message 1 -->
+      <div class="message">
+        <div class="message-header">
+          <div class="avatar">S</div>
+          <div class="message-name">Siti</div>
+        </div>
+        Selamat siang Ibu-ibu. Anak saya (2,5 tahun) susah sekali makannya. Ada yang punya tips andalan supaya anak mau makan dengan lahap?
+        <div class="message-time">08:30 AM</div>
+      </div>
+
+      <!-- Message 2 -->
+      <div class="message sent">
+        <div class="message-header">
+          <div class="avatar">R</div>
+          <div class="message-name">Rini</div>
+        </div>
+        Halo Ibu Siti, saya juga pernah mengalami hal yang sama. Saya coba berikan MP-ASI yang teksturnya lebih menarik dan variasikan warnanya. Anak saya jadi lebih tertarik. Mungkin bisa dicoba juga.
+        <div class="message-time">08:31 AM</div>
+      </div>
+
+      <!-- Message 3 -->
+      <div class="message">
+        <div class="message-header">
+          <div class="avatar">S</div>
+          <div class="message-name">Siti</div>
+        </div>
+        Terima kasih, Ibu Rini!
+        <div class="message-time">08:32 AM</div>
+      </div>
+    </div>
+
+    <!-- Community Info -->
+    <div class="community-info">
+      <div class="community-logo">GW</div>
+      <div class="community-details">
+        <div class="community-title">SmartGrowth Community</div>
+        <div class="community-members">4,412 Members</div>
+        <div class="community-desc">Let's talk about cryptocurrencies! Money, Bitcoin News, Updates, Trends! (Not financial advice)</div>
+      </div>
+    </div>
+
+    <!-- Join Button -->
+    <button class="join-button" onclick="window.location.href='komunitas2.html'">
+      Join Community
+    </button>
+
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+  </div>
+
+</body>
+</html>

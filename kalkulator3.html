@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartGrowth - Hasil Analisis</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .phone-frame {
+      width: 360px;
+      height: 740px;
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      animation: popIn 0.6s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .status-bar {
+      background: #fff;
+      color: #333;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .app-header {
+      background: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+    }
+
+    .app-header .back-btn {
+      font-size: 20px;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .app-header .back-btn:hover {
+      color: #00a3d7;
+      transform: translateX(-5px);
+      text-shadow: 0 0 5px rgba(0,163,215,0.4);
+    }
+
+    .app-header h1 {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin: 0;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+      animation: slideIn 0.6s ease forwards;
+    }
+
+    .result-card.imt {
+      background: linear-gradient(135deg, #64b5f6, #4fc3f7);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .result-subtitle {
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 15px;
+    }
+
+    .result-image {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+
+    .result-value {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .result-status {
+      font-size: 16px;
+      font-weight: bold;
+      color: #d32f2f;
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .result-date {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    /* 🌟 Navbar Animasi */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 360px;
+      background: white;
+      border-top: 1px solid #e5e5e5;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 0;
+      z-index: 1000;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      animation: navSlideUp 0.8s ease forwards;
+    }
+
+    @keyframes navSlideUp {
+      from { transform: translate(-50%, 100%); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #666;
+      font-size: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      color: #29abe2;
+      transform: translateY(-3px);
+    }
+
+    .nav-item:hover .nav-icon-size {
+      transform: scale(1.2);
+    }
+
+    .nav-item.nav-active-item {
+      color: #29abe2;
+      font-weight: bold;
+      text-shadow: 0 0 6px rgba(41,171,226,0.4);
+    }
+
+    .nav-icon-size {
+      font-size: 20px;
+      margin-bottom: 4px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-text {
+      font-size: 11px;
+      line-height: 1;
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+
+    .home-indicator {
+      height: 5px;
+      width: 120px;
+      background: #ccc;
+      border-radius: 10px;
+      margin: 10px auto 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>📶 🔋</span>
+    </div>
+
+    <!-- App Header -->
+    <div class="app-header">
+      <span class="back-btn" onclick="window.location.href='kalkulator2.html'">←</span>
+      <h1>Lengkapi Data</h1>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <div class="result-card imt">
+        <div class="result-title">IMT</div>
+        <div class="result-subtitle">Indeks Massa Tubuh</div>
+        <div class="result-image">👨‍⚕️</div>
+      </div>
+
+      <div class="result-date">17 Oktober 2023 17:28</div>
+      <div class="result-value">Nilai IMT (Kg/m2) = <strong>27.4</strong></div>
+      <div class="result-status">Standart WHO = Obesitas</div>
+
+      <div class="result-card">
+        <div class="result-title">BBI</div>
+        <div class="result-subtitle">Berat Badan Ideal</div>
+        <div class="result-image">🥗🍎</div>
+      </div>
+
+      <div class="result-date">17 Oktober 2023 17:28</div>
+      <div class="result-value">Berat Badan Ideal Kamu Adalah :<br><strong>63,9 kilogram</strong></div>
+    </div>
+
+    <!-- 🌟 Navbar Animasi -->
+    <div class="nav-bar">
+      <a href="#" class="nav-item">
+        <span class="nav-icon-size">🏠</span>
+        <span class="nav-text">HOME</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon-size">📰</span>
+        <span class="nav-text">BERITA</span>
+      </a>
+      <a href="#" class="nav-item nav-active-item">
+        <span class="nav-icon-size">👤</span>
+        <span class="nav-text">PROFIL</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon-size">🔔</span>
+        <span class="nav-text">NOTIFIKASI</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon-size">☰</span>
+        <span class="nav-text">MENU</span>
+      </a>
+    </div>
+
+    <div class="home-indicator"></div>
+  </div>
+
+</body>
+</html>
